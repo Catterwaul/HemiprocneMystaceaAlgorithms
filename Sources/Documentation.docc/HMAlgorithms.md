@@ -15,7 +15,5 @@ You've got the source code, so aside from reading this documentation, see the **
 ## Topics
 
 - <doc:Algorithms>
-- <doc:Collections>
 - <doc:Standard-Library>
 - <doc:Dictionaries>
-- ``ConformanceDelegator``

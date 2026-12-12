@@ -1,5 +1,6 @@
 import Algorithms
 import HMAlgorithms
+import HMOptional
 import Testing
 
 struct CollectionTests {

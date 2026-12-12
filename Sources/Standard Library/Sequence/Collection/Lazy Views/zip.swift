@@ -19,7 +19,7 @@ import Thrappture
       func mutateAndTransform<Iterator: IteratorProtocol>(
         _ iterator: Iterator
       ) throws -> (mutatedCopy: Iterator, transformed: Iterator.Element) {
-        try HMAlgorithms.mutateAndTransform(iterator) { try $0.next().get() }
+        try HMAlgorithms.mutateAndTransform(iterator) { try $0.next().value }
       }
 
       let iteratorAndNext = try (repeat mutateAndTransform(each iterator))

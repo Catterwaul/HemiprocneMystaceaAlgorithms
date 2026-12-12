@@ -1,5 +1,5 @@
 {
-  "originHash" : "dfab5688088996884875a4ed8923e1116e70548c510c7228f58f57bfe11f089b",
+  "originHash" : "25c8f71b4e227b5265de0c6889872ee84dcacf0214411dadf397ebcd37ea64e7",
   "pins" : [
     {
       "identity" : "cast",
@@ -16,7 +16,16 @@
       "location" : "https://github.com/Catterwaul/HemiprocneMystaceaError",
       "state" : {
         "branch" : "main",
-        "revision" : "ee4b58a351d57e216cf636c1f62f2a915f534796"
+        "revision" : "4d4cf67714676660818cb719bc60792e9e5f3ffd"
+      }
+    },
+    {
+      "identity" : "hemiprocnemystaceaoptional",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Catterwaul/HemiprocneMystaceaOptional",
+      "state" : {
+        "branch" : "main",
+        "revision" : "6fd8c73f0c6da4f9b4bee5b319b193e49425d11b"
       }
     },
     {
@@ -25,7 +34,7 @@
       "location" : "https://github.com/apple/swift-algorithms",
       "state" : {
         "branch" : "main",
-        "revision" : "09dc5e4354e3d7191bbe361758392687c051eb07"
+        "revision" : "c7ad20f895b0b5548a79cb80013dfb669de8a40f"
       }
     },
     {
@@ -34,7 +43,7 @@
       "location" : "https://github.com/apple/swift-collections",
       "state" : {
         "branch" : "main",
-        "revision" : "11433b688df0e0b8c3deee56c30294ed63d929eb"
+        "revision" : "a52920390adcb8581f4c0e884d61d9c0f3552830"
       }
     },
     {
@@ -43,7 +52,7 @@
       "location" : "https://github.com/swiftlang/swift-docc-plugin",
       "state" : {
         "branch" : "main",
-        "revision" : "d80a059824dba4fcebe17913c72553cc4bc63422"
+        "revision" : "4c429d57229d9991a96e2e78f1096b43da3513cb"
       }
     },
     {
@@ -60,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-numerics.git",
       "state" : {
-        "revision" : "0a5bc04095a675662cf24757cc0640aa2204253b",
-        "version" : "1.0.2"
+        "revision" : "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+        "version" : "1.1.1"
       }
     },
     {
@@ -70,7 +79,7 @@
       "location" : "https://github.com/Catterwaul/Thrappture",
       "state" : {
         "branch" : "main",
-        "revision" : "e6aae00285098bf65c01ac154a677e6679973c11"
+        "revision" : "a3bf7613dc61ae1d0b484c31bfef2c59e5b99d9c"
       }
     },
     {
@@ -79,7 +88,7 @@
       "location" : "https://github.com/Catterwaul/Tuplay",
       "state" : {
         "branch" : "main",
-        "revision" : "3a13af6e832f0a739e7a0eea4b8422a58303e17c"
+        "revision" : "91be2e0be44b81e11975f2886c622d46d40e8d71"
       }
     }
   ],

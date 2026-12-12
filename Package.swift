@@ -1,4 +1,4 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 6.4
 
 import Foundation // for String.capitalized
 import PackageDescription
@@ -35,7 +35,8 @@ var modules: [Module] {
       target: .testTarget(
         name: .LibraryName.suffixed("Tests")
       ),
-      internalDependencyNames: [.LibraryName.unsuffixed]
+      internalDependencyNames: [.LibraryName.unsuffixed],
+      externalDependencies: [.Catterwaul.hmOptional]
     )
   ]
 }
@@ -115,6 +116,7 @@ extension Module.ExternalDependency {
     static var hmAlgorithms: Module.ExternalDependency { hm("Algorithms") }
     static var hmError: Module.ExternalDependency { hm("Error") }
     static var hmNumerics: Module.ExternalDependency { hm("Numerics") }
+    static var hmOptional: Module.ExternalDependency { hm("Optional") }
     static var littleAny: Module.ExternalDependency { dependency(name: "LittleAny") }
     static var thrappture: Module.ExternalDependency { dependency(name: "Thrappture") }
     static var tuplé: Module.ExternalDependency { dependency(name: "Tuplé", repositoryName: "Tuplay") }

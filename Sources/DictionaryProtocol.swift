@@ -31,23 +31,6 @@ where Element == (key: Key, value: Value) {
     _: Self,
     uniquingKeysWith combine: (Value, Value) throws -> Value
   ) rethrows -> Self
-
-  // MARK: - defined in this file
-  /// Group key-value pairs by their keys.
-  ///
-  /// **Returns:** `[Key: [ValueElement]]`
-  /// - Parameter pairs: Either `KeyValuePairs<Key, Value.Element>`
-  ///   or a `Sequence` with the same element type as that.
-  init<ValueElement>(grouping pairs: some Sequence<(key: Key, value: ValueElement)>)
-  where Value == [ValueElement]
-
-  /// Group key-value pairs by their keys.
-  ///
-  /// **Returns:** `[Key: [ValueElement]]`.
-  /// - Parameter pairs: Like `KeyValuePairs<Key, Value.Element>`,
-  ///   but with unlabeled elements.
-  init<ValueElement>(grouping pairs: some Sequence<(Key, ValueElement)>)
-  where Value == [ValueElement]
 }
 
 extension Dictionary: DictionaryProtocol { }
@@ -66,6 +49,28 @@ public extension DictionaryProtocol {
   ///     which `Dictionary` and `KeyValuePairs` use for their elements.
   @inlinable init(uniqueKeysWithValues keysAndValues: some Sequence<Element>) {
     self.init(uniqueKeysWithValues: keysAndValues.lazy.map(unlabeled))
+  }
+
+  /// Group key-value pairs by their keys.
+  ///
+  /// **Returns:** `[Key: [ValueElement]]`
+  /// - Parameter pairs: Either `KeyValuePairs<Key, Value.Element>`
+  ///   or a `Sequence` with the same element type as that.
+  @inlinable init<ValueElement>(grouping pairs: some Sequence<(key: Key, value: ValueElement)>)
+  where Value == [ValueElement] {
+    self.init(grouping: pairs.lazy.map(unlabeled))
+  }
+
+  /// Group key-value pairs by their keys.
+  ///
+  /// **Returns:** `[Key: [ValueElement]]`.
+  /// - Parameter pairs: Like `KeyValuePairs<Key, Value.Element>`,
+  ///   but with unlabeled elements.
+  @inlinable init<ValueElement>(grouping pairs: some Sequence<(Key, ValueElement)>)
+  where Value == [ValueElement] {
+    self = pairs.reduce(into: [:]) { (self, pair: (key: Key, value: ValueElement)) in
+      self[pair.key, default: []].append(pair.value)
+    }
   }
 
   // MARK: - Subscripts
@@ -187,32 +192,6 @@ public extension DictionaryProtocol where Value == Int {
   /// - Note: This can be used for a "counted set".
   @inlinable init(bucketing unbucketedKeys: some Sequence<Key>) {
     self.init(zip(unbucketedKeys, constant: 1), uniquingKeysWith: +)
-  }
-}
-
-// MARK: - cannot be represented within DictionaryProtocol
-public extension Dictionary {
-  @inlinable init<ValueElement>(grouping pairs: some Sequence<(key: Key, value: ValueElement)>)
-  where Value == [ValueElement] {
-    self = [_: _](grouping: pairs, by: \.key).mapValues { $0.map(\.value) }
-  }
-
-  @inlinable init<ValueElement>(grouping pairs: some Sequence<(Key, ValueElement)>)
-  where Value == [ValueElement] {
-    self.init(grouping: pairs.lazy.map { (key: $0, value: $1) })
-  }
-}
-
-public extension OrderedDictionary {
-  @inlinable init<ValueElement>(grouping pairs: some Sequence<(key: Key, value: ValueElement)>)
-  where Value == [ValueElement] {
-    self = OrderedDictionary<_, _>(grouping: pairs, by: \.key)
-      .mapValues { $0.map(\.value) }
-  }
-
-  @inlinable init<ValueElement>(grouping pairs: some Sequence<(Key, ValueElement)>)
-  where Value == [ValueElement] {
-    self.init(grouping: pairs.lazy.map { (key: $0, value: $1) })
   }
 }
 

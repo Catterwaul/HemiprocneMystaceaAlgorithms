@@ -47,8 +47,7 @@ struct DictionaryTests {
   }
   
 
-  @Test(.disabled("Crashes. See https://github.com/apple/swift-corelibs-foundation/issues/76072"))
-  func init_grouping_KeyValuePairs() {
+  @Test func init_grouping_KeyValuePairs() {
     func test<Dictionary: DictionaryProtocol<String, [String]> & Equatable>(_: Dictionary.Type) {
       let dictionary = [
         "🔑": [ "🐅", "🐆", "🐈"],
@@ -214,19 +213,17 @@ struct DictionaryTests {
 
   @Test func merge() throws {
     struct Error: Swift.Error { }
-    func test<Dictionary: DictionaryProtocol<String, String> & Equatable>(_: Dictionary.Type) {
-      do throws(Error) {
-        var dictionary = ["👁": "👀"] as Dictionary
-        try dictionary.merge(["🍩": "🍩"] as KeyValuePairs) { oldValue, _ throws(Error) in oldValue }
-        #expect(dictionary == ["👁": "👀", "🍩": "🍩"])
-      } catch { }
+    func test<Dictionary: DictionaryProtocol<String, String> & Equatable>(_: Dictionary.Type) throws(Error) {
+      var dictionary = ["👁": "👀"] as Dictionary
+      try dictionary.merge(["🍩": "🍩"] as KeyValuePairs) { oldValue, _ throws(Error) in oldValue }
+      #expect(dictionary == ["👁": "👀", "🍩": "🍩"])
     }
-    test(Dictionary.self)
-    test(OrderedDictionary.self)
+    try test(Dictionary.self)
+    try test(OrderedDictionary.self)
   }
 
   @Test func path() {
-    func test<Dictionary: DictionaryProtocol<String, String> & Equatable>(_: Dictionary.Type) {
+    func test<Dictionary: DictionaryProtocol<String, String> & Equatable & SendableMetatype>(_: Dictionary.Type) {
       let dictionary = [
         "👣": "🐾",
         "🐾": "🦶",
